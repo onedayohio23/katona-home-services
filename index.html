@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katona Home Services | Powell, OH</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #222; background: #fff; }
+
+    /* NAV */
+    nav {
+      background: #1a1a1a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 40px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { color: #fff; font-size: 1.3rem; font-weight: 700; letter-spacing: 1px; }
+    .logo span { color: #1a73e8; }
+    nav ul { list-style: none; display: flex; gap: 28px; }
+    nav ul a { color: #ccc; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    nav ul a:hover { color: #1a73e8; }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 60%, #3a3a3a 100%);
+      color: #fff;
+      padding: 100px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="none"/><path d="M0 60L60 0M-10 10L10-10M50 70L70 50" stroke="%231a73e820" stroke-width="1"/></svg>');
+      opacity: 0.4;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #1a73e8;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: 3rem; font-weight: 800; line-height: 1.15; margin-bottom: 20px; position: relative; }
+    .hero h1 span { color: #1a73e8; }
+    .hero p { font-size: 1.2rem; color: #bbb; max-width: 600px; margin: 0 auto 36px; position: relative; }
+    .btn {
+      display: inline-block;
+      background: #1a73e8;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.1s;
+      position: relative;
+    }
+    .btn:hover { background: #1557b0; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #1a73e8;
+      color: #1a73e8;
+      margin-left: 12px;
+    }
+    .btn-outline:hover { background: #1a73e815; }
+
+    /* SERVICES */
+    .services { padding: 80px 40px; background: #f8f8f8; text-align: center; }
+    .section-label { font-size: 0.8rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #1a73e8; margin-bottom: 10px; }
+    .section-title { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; }
+    .section-sub { color: #666; font-size: 1rem; max-width: 500px; margin: 0 auto 50px; }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; }
+    .service-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 36px 24px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .service-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+    .service-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+    /* WHY US */
+    .why { padding: 80px 40px; background: #1a1a1a; color: #fff; text-align: center; }
+    .why .section-title { color: #fff; }
+    .why .section-sub { color: #aaa; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; max-width: 900px; margin: 0 auto; }
+    .why-item { padding: 24px; }
+    .why-num { font-size: 2.5rem; font-weight: 800; color: #1a73e8; margin-bottom: 8px; }
+    .why-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .why-item p { font-size: 0.88rem; color: #aaa; line-height: 1.6; }
+
+    /* REVIEWS */
+    .reviews { padding: 80px 40px; background: #fff; text-align: center; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+    .review-card {
+      background: #f8f8f8;
+      border-radius: 8px;
+      padding: 28px;
+      text-align: left;
+    }
+    .stars { color: #f5a623; font-size: 1.1rem; margin-bottom: 12px; }
+    .review-card p { font-size: 0.92rem; color: #444; line-height: 1.7; margin-bottom: 16px; }
+    .reviewer { font-weight: 700; font-size: 0.88rem; color: #222; }
+
+    /* CTA */
+    .cta { background: #1a73e8; padding: 80px 40px; text-align: center; }
+    .cta h2 { font-size: 2.2rem; font-weight: 800; color: #fff; margin-bottom: 16px; }
+    .cta p { font-size: 1.05rem; color: #e0e0e0; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+    .cta .btn { background: #fff; color: #1a73e8; }
+    .cta .btn:hover { background: #f0f0f0; }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #888;
+      text-align: center;
+      padding: 32px 40px;
+      font-size: 0.88rem;
+    }
+    footer strong { color: #1a73e8; }
+    footer a { color: #aaa; text-decoration: none; }
+    footer a:hover { color: #1a73e8; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      nav ul { display: none; }
+      .btn-outline { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">KATONA <span>HOME SERVICES</span></div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">Powell, OH</div>
+    <h1>Your Home,<br />Our <span>Expertise.</span></h1>
+    <p>From bathroom remodels to kitchen transformations — Katona Home Services delivers quality craftsmanship you can trust in Powell and surrounding areas.</p>
+    <a href="tel:6146192868" class="btn">Call for a Free Quote</a>
+    <a href="#services" class="btn btn-outline">Our Services</a>
+  </section>
+
+  <section class="services" id="services">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Complete home remodeling and renovation services — transforming your space from start to finish.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🚿</div>
+        <h3>Bathroom Remodeling</h3>
+        <p>Full bathroom renovations including tile, vanities, showers, and fixtures — designed to your vision.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🍳</div>
+        <h3>Kitchen Remodeling</h3>
+        <p>Custom cabinetry, countertops, backsplashes, and layouts that make your kitchen the heart of your home.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪵</div>
+        <h3>Flooring</h3>
+        <p>Hardwood, tile, laminate, and vinyl — expert installation for every room in your home.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎨</div>
+        <h3>Painting</h3>
+        <p>Interior and exterior painting with clean lines, smooth finishes, and colors that transform any space.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="section-label">Why Choose Us</div>
+    <h2 class="section-title">The Katona Difference</h2>
+    <p class="section-sub" style="color:#aaa;">Quality craftsmanship and attention to detail on every project.</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-num">Free</div>
+        <h4>Estimates</h4>
+        <p>No obligation quotes — know the cost before you commit.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">100%</div>
+        <h4>Satisfaction</h4>
+        <p>We don't leave until you love the result.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">Local</div>
+        <h4>Powell Based</h4>
+        <p>Proudly serving Powell, OH and surrounding communities.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-num">24/7</div>
+        <h4>Always Available</h4>
+        <p>Reach us anytime — we're here when you need us.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="section-label">What Clients Say</div>
+    <h2 class="section-title">Reviews</h2>
+    <p class="section-sub">Real feedback from real homeowners in the Powell area.</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Katona Home Services completely transformed our bathroom. The tile work is flawless and they finished ahead of schedule. Couldn't be happier with the results!"</p>
+        <div class="reviewer">— Powell Homeowner</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Ervin and his team did an amazing job on our kitchen remodel. The custom cabinets look incredible and the attention to detail is outstanding. Highly recommend!"</p>
+        <div class="reviewer">— Powell Homeowner</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>"Professional, reliable, and great quality work. They installed new flooring throughout our main level and it looks beautiful. Fair pricing too."</p>
+        <div class="reviewer">— Powell Homeowner</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="contact">
+    <h2>Ready to Transform Your Home?</h2>
+    <p>Get a free, no-obligation quote today. We serve Powell, OH and surrounding areas.</p>
+    <a href="tel:6146192868" class="btn">📞 (614) 619-2868</a>
+  </section>
+
+  <footer>
+    <p><strong>Katona Home Services</strong> &nbsp;|&nbsp; Powell, OH &nbsp;|&nbsp; <a href="tel:6146192868">(614) 619-2868</a> &nbsp;|&nbsp; <a href="mailto:katona.ervin@gmail.com">katona.ervin@gmail.com</a></p>
+    <p style="margin-top:10px;">&copy; 2025 Katona Home Services. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
